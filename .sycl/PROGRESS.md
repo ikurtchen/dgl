@@ -4,61 +4,62 @@
 - **Runner**: remote (cripoc02 (10.239.98.41:2332))
 - **Toolchain**: Intel(R) oneAPI DPC++/C++ Compiler 2025.3.2 (2025.3.2.20260112)  ·  **GPU**: Intel Arc Pro B70 (BMG-G31, device 0xe223) (xe2)  ·  **oneAPI**: 2025.3.2
 - **Benchmark GPU freq pinned**: True
-- **Build system**: CMake → SYCL build: not-set-up
-- **Phase**: inventory
-- **Updated**: 2026-07-31T04:03:14Z
+- **Build system**: CMake → SYCL build: cmake-modules/SYCL-cmake-wired-into-root-CMakeLists.txt
+- **Phase**: integrate
+- **Updated**: 2026-07-31T05:02:15Z
 
-**Summary**: 35 kernels — 0 migrated, 0 optimized, 1 skipped, 0 needs-reference, 34 pending.
+**Summary**: 35 kernels — 34 migrated, 0 optimized, 1 skipped, 0 needs-reference, 0 pending.
 
 ## Kernels
 
 | id | source | status | unit test | impact % | baseline | optimized | notes |
 |----|--------|--------|-----------|----------|----------|-----------|-------|
-| array-ops | src/array/cuda/array_op_impl.cu | pending | - | - | - | - | Element-wise binary/unary ops, Fill, Range, Relabel, Cast. 8 kernels, all simple data-parallel. |
-| index-select | src/array/cuda/array_index_select.cuh + .cu | pending | - | - | - | - | IndexSelectSingle/Multi, IndexScatterSingle/Multi. 4 kernels, direct gather/scatter. |
-| array-scatter | src/array/cuda/array_scatter.cu | pending | - | - | - | - | _ScatterKernel. 1 kernel, direct scatter. |
-| cuda-filter | src/array/cuda/cuda_filter.cu | pending | - | - | - | - | _IsInKernel, _InsertKernel. 2 kernels, hash-table membership check + compact. |
-| segment-reduce | src/array/cuda/segment_reduce.cuh | pending | - | - | - | - | SegmentReduceKernel, ScatterAddKernel (atomics), UpdateGradMinMaxHetero (atomics), BackwardSegmentCmpKernel. 4 kernels. |
-| spmm | src/array/cuda/spmm.cuh | pending | - | - | - | - | SpMMCooKernel (atomics), ArgSpMMCooKernel (atomics), SpMMCsrKernel, SpMMCmpCsrHeteroKernel, _TransposeKernel. 5 kernels. Core SpMM compute. |
-| sddmm | src/array/cuda/sddmm.cuh | pending | - | - | - | - | SDDMMCooKernel, SDDMMCooTreeReduceKernel (__shfl_down_sync), SDDMMCsrKernel. 3 kernels. Core SDDMM compute. |
-| ge-spmm | src/array/cuda/ge_spmm.cuh | pending | - | - | - | - | GESpMMKernel. 1 kernel. Graph-Engine SpMM with 2-element unrolling. |
-| gather-mm | src/array/cuda/gather_mm.cu | pending | - | - | - | - | GatherMMScatterKernel, GatherMMScatterKernel2. 2 kernels. Shared-memory tiled gather+scatter MM, syncwarp, atomics. |
-| spmat-csr-ops | src/array/cuda/spmat_op_impl_csr.cu | pending | - | - | - | - | _SegmentHasNoDuplicate, _CSRGetRowNNZKernel, _SegmentCopyKernel, _SegmentMaskKernel, _SortedSearchKernel, _SegmentMaskColKernel (shared mem + warp reduce). 6 kernels. |
-| spmat-coo-ops | src/array/cuda/spmat_op_impl_coo.cu | pending | - | - | - | - | _COOGetRowNNZKernel (shared mem + warp reduce + atomics), _COOGetAllRowNNZKernel (atomics). 2 kernels. |
-| coo-sort | src/array/cuda/coo_sort.cu | pending | - | - | - | - | _COOEncodeEdgesKernel, _COODecodeEdgesKernel, _COOIsSortedKernel. 3 kernels, simple encode/decode/check. |
-| coo2csr | src/array/cuda/coo2csr.cu | pending | - | - | - | - | _SortedSearchKernelUpperBound. 1 kernel, binary search for COO→CSR conversion. |
-| csr-sort | src/array/cuda/csr_sort.cu | pending | - | - | - | - | _SegmentIsSorted. 1 kernel, per-row sortedness check. |
-| disjoint-union | src/array/cuda/disjoint_union.cu | pending | - | - | - | - | _DisjointUnionKernel. 1 kernel, merge arrays with prefix offsets. |
-| rowwise-sampling | src/array/cuda/rowwise_sampling.cu | pending | - | - | - | - | _CSRRowWiseSampleDegree, _CSRRowWiseSampleDegreeReplace, _CSRRowWiseSampleUniform (atomics+syncthreads), _CSRRowWiseSampleUniformReplace. 4 kernels. Uniform row-wise sampling (curand). |
-| rowwise-sampling-prob | src/array/cuda/rowwise_sampling_prob.cu | pending | - | - | - | - | _CSRRowWiseSampleDegree/Replace, _CSRAResValueKernel, _CSRRowWiseSampleKernel, _CSRRowWiseSampleReplaceKernel (shared mem + BlockScan + syncthreads), _GenerateFlagsKernel. 6 kernels. Weighted sampling with curand. |
-| labor-sampling | src/array/cuda/labor_sampling.cu | pending | - | - | - | - | _CSRRowWiseOneHopExtractorKernel, _CSRRowWiseOneHopExtractorAlignedKernel, _CSRRowWiseLayerSampleDegreeKernel (shared mem + block reduce + syncthreads). 3 kernels. LABOR importance sampling. |
-| negative-sampling | src/array/cuda/negative_sampling.cu | pending | - | - | - | - | _GlobalUniformNegativeSamplingKernel. 1 kernel. Uniform negative edge sampling with existence check (curand). |
-| hashtable-ops | src/runtime/cuda/cuda_hashtable.cu | pending | - | - | - | - | generate_hashmap_duplicates (atomics), generate_hashmap_unique, count_hashmap (shared mem + cub Reduce), compact_hashmap (shared mem + cub Scan). 4 kernels. Hash table build/compact. |
-| fps-kernel | src/geometry/cuda/geometry_op_impl.cu | pending | - | - | - | - | fps_kernel. 1 kernel. Farthest point sampling with shared mem reduction. |
-| edge-coarsening | src/geometry/cuda/edge_coarsening_impl.cu | pending | - | - | - | - | init_done_kernel, generate_uniform_kernel (curand), colorize_kernel, weighted_propose_kernel, weighted_respond_kernel. 5 kernels. Edge coarsening pipeline. |
-| partition-ops | src/partition/cuda/partition_op.cu | pending | - | - | - | - | _MapProcByRemainder, _MapProcByMaskRemainder, _MapLocalIndexByRemainder, _MapGlobalIndexByRemainder, _MapProcByRange, _MapLocalIndexByRange, _MapGlobalIndexByRange. 7 kernels. Partition ID mapping. |
-| knn | src/graph/transform/cuda/knn.cu | pending | - | - | - | - | BruteforceKnnKernel, BruteforceKnnShareKernel (shared mem + syncthreads), GetNumBlockPerSegment, GetBlockInfo, SetupRngKernel, RandomInitNeighbors (curand), FindCandidates (curand), UpdateNeighbors. 8 kernels. KNN search + NN-Descent. |
-| map-edges | src/graph/transform/cuda/cuda_map_edges.cuh | pending | - | - | - | - | map_edge_ids. 1 kernel. Map edge endpoints via hash table. |
-| randomwalk | src/graph/sampling/randomwalks/randomwalk_gpu.cu | pending | - | - | - | - | _RandomWalkKernel, _RandomWalkBiasedKernel. 2 kernels. Multi-step random walks with curand. |
-| freq-hashmap | src/graph/sampling/randomwalks/frequency_hashmap.cu | pending | - | - | - | - | _init_edge_table, _count_frequency (shared mem + atomics + cub Reduce), _compact_frequency (shared mem + cub Scan), _get_pick_num, _pick_data. 5 kernels. Edge frequency hashmap build/compact. |
-| gb-index-select | graphbolt/src/cuda/index_select_impl.cu | pending | - | - | - | - | IndexSelectSingleKernel, IndexSelectMultiKernel, IndexSelectMultiKernelAligned. 3 kernels. GraphBolt index-select. |
-| gb-index-select-csc | graphbolt/src/cuda/index_select_csc_impl.cu | pending | - | - | - | - | _CopyIndicesAlignedKernel. 1 kernel. CSC index copy with alignment. |
-| gb-neighbor-sampler | graphbolt/src/cuda/neighbor_sampler.cu | pending | - | - | - | - | _ComputeRandomsNS (atomics), _ComputeRandoms. 2 kernels. GraphBolt neighbor sampling kernels. |
-| gb-gpu-graph-cache | graphbolt/src/cuda/extension/gpu_graph_cache.cu | pending | - | - | - | - | _Insert, _QueryAndIncrement (atomics). 2 kernels. GPU graph cache insert/query. |
-| gb-unique-compact-map | graphbolt/src/cuda/extension/unique_and_compact_map.cu | pending | - | - | - | - | _InsertAndSetMinBatched (atomics), _MapIdsBatched. 2 kernels. Batched unique-and-compact mapping. |
-| uvm-index-select | src/array/cuda/uvm/array_index_select_uvm.cuh | pending | - | - | - | - | IndexSelectMultiKernelAligned. 1 kernel. UVM-aware index select with cache-line alignment. |
-| utils-kernels | src/array/cuda/utils.h | pending | - | - | - | - | _FillKernel, _LinearSearchKernel (2 overloads). 3 simple utility kernels used by other modules. |
+| array-ops | src/array/cuda/array_op_impl.cu | migrated | - | - | - | - | Element-wise binary/unary ops, Fill, Range, Relabel, Cast. 8 kernels, all simple data-parallel. |
+| index-select | src/array/cuda/array_index_select.cuh + .cu | migrated | - | - | - | - | IndexSelectSingle/Multi, IndexScatterSingle/Multi. 4 kernels, direct gather/scatter. |
+| array-scatter | src/array/cuda/array_scatter.cu | migrated | - | - | - | - | _ScatterKernel. 1 kernel, direct scatter. |
+| cuda-filter | src/array/cuda/cuda_filter.cu | migrated | - | - | - | - | _IsInKernel, _InsertKernel. 2 kernels, hash-table membership check + compact. |
+| segment-reduce | src/array/cuda/segment_reduce.cuh | migrated | - | - | - | - | SegmentReduceKernel, ScatterAddKernel (atomics), UpdateGradMinMaxHetero (atomics), BackwardSegmentCmpKernel. 4 kernels. |
+| spmm | src/array/cuda/spmm.cuh | migrated | - | - | - | - | SpMMCooKernel (atomics), ArgSpMMCooKernel (atomics), SpMMCsrKernel, SpMMCmpCsrHeteroKernel, _TransposeKernel. 5 kernels. Core SpMM compute. |
+| sddmm | src/array/cuda/sddmm.cuh | migrated | - | - | - | - | SDDMMCooKernel, SDDMMCooTreeReduceKernel (__shfl_down_sync), SDDMMCsrKernel. 3 kernels. Core SDDMM compute. |
+| ge-spmm | src/array/cuda/ge_spmm.cuh | migrated | - | - | - | - | GESpMMKernel. 1 kernel. Graph-Engine SpMM with 2-element unrolling. |
+| gather-mm | src/array/cuda/gather_mm.cu | migrated | - | - | - | - | GatherMMScatterKernel, GatherMMScatterKernel2. 2 kernels. Shared-memory tiled gather+scatter MM, syncwarp, atomics. |
+| spmat-csr-ops | src/array/cuda/spmat_op_impl_csr.cu | migrated | - | - | - | - | _SegmentHasNoDuplicate, _CSRGetRowNNZKernel, _SegmentCopyKernel, _SegmentMaskKernel, _SortedSearchKernel, _SegmentMaskColKernel (shared mem + warp reduce). 6 kernels. |
+| spmat-coo-ops | src/array/cuda/spmat_op_impl_coo.cu | migrated | - | - | - | - | _COOGetRowNNZKernel (shared mem + warp reduce + atomics), _COOGetAllRowNNZKernel (atomics). 2 kernels. |
+| coo-sort | src/array/cuda/coo_sort.cu | migrated | - | - | - | - | _COOEncodeEdgesKernel, _COODecodeEdgesKernel, _COOIsSortedKernel. 3 kernels, simple encode/decode/check. |
+| coo2csr | src/array/cuda/coo2csr.cu | migrated | - | - | - | - | _SortedSearchKernelUpperBound. 1 kernel, binary search for COO→CSR conversion. |
+| csr-sort | src/array/cuda/csr_sort.cu | migrated | - | - | - | - | _SegmentIsSorted. 1 kernel, per-row sortedness check. |
+| disjoint-union | src/array/cuda/disjoint_union.cu | migrated | - | - | - | - | _DisjointUnionKernel. 1 kernel, merge arrays with prefix offsets. |
+| rowwise-sampling | src/array/cuda/rowwise_sampling.cu | migrated | - | - | - | - | _CSRRowWiseSampleDegree, _CSRRowWiseSampleDegreeReplace, _CSRRowWiseSampleUniform (atomics+syncthreads), _CSRRowWiseSampleUniformReplace. 4 kernels. Uniform row-wise sampling (curand). |
+| rowwise-sampling-prob | src/array/cuda/rowwise_sampling_prob.cu | migrated | - | - | - | - | _CSRRowWiseSampleDegree/Replace, _CSRAResValueKernel, _CSRRowWiseSampleKernel, _CSRRowWiseSampleReplaceKernel (shared mem + BlockScan + syncthreads), _GenerateFlagsKernel. 6 kernels. Weighted sampling with curand. |
+| labor-sampling | src/array/cuda/labor_sampling.cu | migrated | - | - | - | - | _CSRRowWiseOneHopExtractorKernel, _CSRRowWiseOneHopExtractorAlignedKernel, _CSRRowWiseLayerSampleDegreeKernel (shared mem + block reduce + syncthreads). 3 kernels. LABOR importance sampling. |
+| negative-sampling | src/array/cuda/negative_sampling.cu | migrated | - | - | - | - | _GlobalUniformNegativeSamplingKernel. 1 kernel. Uniform negative edge sampling with existence check (curand). |
+| hashtable-ops | src/runtime/cuda/cuda_hashtable.cu | migrated | - | - | - | - | generate_hashmap_duplicates (atomics), generate_hashmap_unique, count_hashmap (shared mem + cub Reduce), compact_hashmap (shared mem + cub Scan). 4 kernels. Hash table build/compact. |
+| fps-kernel | src/geometry/cuda/geometry_op_impl.cu | migrated | - | - | - | - | fps_kernel. 1 kernel. Farthest point sampling with shared mem reduction. |
+| edge-coarsening | src/geometry/cuda/edge_coarsening_impl.cu | migrated | - | - | - | - | init_done_kernel, generate_uniform_kernel (curand), colorize_kernel, weighted_propose_kernel, weighted_respond_kernel. 5 kernels. Edge coarsening pipeline. |
+| partition-ops | src/partition/cuda/partition_op.cu | migrated | - | - | - | - | _MapProcByRemainder, _MapProcByMaskRemainder, _MapLocalIndexByRemainder, _MapGlobalIndexByRemainder, _MapProcByRange, _MapLocalIndexByRange, _MapGlobalIndexByRange. 7 kernels. Partition ID mapping. |
+| knn | src/graph/transform/cuda/knn.cu | migrated | - | - | - | - | BruteforceKnnKernel, BruteforceKnnShareKernel (shared mem + syncthreads), GetNumBlockPerSegment, GetBlockInfo, SetupRngKernel, RandomInitNeighbors (curand), FindCandidates (curand), UpdateNeighbors. 8 kernels. KNN search + NN-Descent. |
+| map-edges | src/graph/transform/cuda/cuda_map_edges.cuh | migrated | - | - | - | - | map_edge_ids. 1 kernel. Map edge endpoints via hash table. |
+| randomwalk | src/graph/sampling/randomwalks/randomwalk_gpu.cu | migrated | - | - | - | - | _RandomWalkKernel, _RandomWalkBiasedKernel. 2 kernels. Multi-step random walks with curand. |
+| freq-hashmap | src/graph/sampling/randomwalks/frequency_hashmap.cu | migrated | - | - | - | - | _init_edge_table, _count_frequency (shared mem + atomics + cub Reduce), _compact_frequency (shared mem + cub Scan), _get_pick_num, _pick_data. 5 kernels. Edge frequency hashmap build/compact. |
+| gb-index-select | graphbolt/src/cuda/index_select_impl.cu | migrated | - | - | - | - | IndexSelectSingleKernel, IndexSelectMultiKernel, IndexSelectMultiKernelAligned. 3 kernels. GraphBolt index-select. |
+| gb-index-select-csc | graphbolt/src/cuda/index_select_csc_impl.cu | migrated | - | - | - | - | _CopyIndicesAlignedKernel. 1 kernel. CSC index copy with alignment. |
+| gb-neighbor-sampler | graphbolt/src/cuda/neighbor_sampler.cu | migrated | - | - | - | - | _ComputeRandomsNS (atomics), _ComputeRandoms. 2 kernels. GraphBolt neighbor sampling kernels. |
+| gb-gpu-graph-cache | graphbolt/src/cuda/extension/gpu_graph_cache.cu | migrated | - | - | - | - | _Insert, _QueryAndIncrement (atomics). 2 kernels. GPU graph cache insert/query. |
+| gb-unique-compact-map | graphbolt/src/cuda/extension/unique_and_compact_map.cu | migrated | - | - | - | - | _InsertAndSetMinBatched (atomics), _MapIdsBatched. 2 kernels. Batched unique-and-compact mapping. |
+| uvm-index-select | src/array/cuda/uvm/array_index_select_uvm.cuh | migrated | - | - | - | - | IndexSelectMultiKernelAligned. 1 kernel. UVM-aware index select with cache-line alignment. |
+| utils-kernels | src/array/cuda/utils.h | migrated | - | - | - | - | _FillKernel, _LinearSearchKernel (2 overloads). 3 simple utility kernels used by other modules. |
 | thirdparty-hugectr | third_party/HugeCTR/gpu_cache/src/nv_gpu_cache.cu | skipped | - | - | - | - | SKIPPED: Third-party NVIDIA HugeCTR GPU embedding cache. Not part of DGL source; is a vendored upstream dependency. Uses cooperative groups extensively — migrating 13 complex kernels of a third-party library with no clear correctness oracle is unreasonable. Excluded from migration scope. |
 
 ## Agent efficiency & cost
 
-- **Elapsed**: 8m16s (whole run)  ·  **Active**: 7m06s (bracketed)  ·  **Cost**: $0.0  ·  **Tokens**: 0 (in 0 / out 0 / cache r 0 / cache w 0)  ·  **Premium requests**: 0  ·  **AI credits**: 0.0
-- **Observed (gen-progress heartbeat)**: span 17m11s  ·  working ≈ 17m11s (idle-capped 30m00s)  ·  2 snapshots — independent of metrics.sh
-  - ⚠️ bracketed active time (7m06s) is far below observed work (17m11s); phases were under-bracketed — trust elapsed/observed figures.
+- **Elapsed**: 1h12m19s (whole run)  ·  **Active**: 1h11m09s (bracketed)  ·  **Cost**: $0.0  ·  **Tokens**: 0 (in 0 / out 0 / cache r 0 / cache w 0)  ·  **Premium requests**: 0  ·  **AI credits**: 0.0
+- **Observed (gen-progress heartbeat)**: span 1h16m12s  ·  working ≈ 47m11s (idle-capped 30m00s)  ·  3 snapshots — independent of metrics.sh
 
 | phase | elapsed | active | tokens | requests | credits | USD |
 |-------|--------:|-------:|-------:|---------:|--------:|----:|
 | detect | 3m33s | 7m06s | 0 | 0 | 0.0 | 0.0 |
+| inventory | 9m06s | 9m06s | 0 | 0 | 0.0 | 0.0 |
+| migrate | 54m57s | 54m57s | 0 | 0 | 0.0 | 0.0 |
 
 ## Progress history
 
@@ -67,4 +68,5 @@
 |------------|-------|---------:|----------:|--------:|--------:|
 | 2026-07-31T03:46:03Z | detect | 0/0 | 0 | 0 | 0 |
 | 2026-07-31T04:03:14Z | inventory | 0/35 | 0 | 1 | 34 |
+| 2026-07-31T05:02:15Z | integrate | 34/35 | 0 | 1 | 0 |
 

@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
   },
-  "status": "pending",
+  "sycl_impl": "src/graph/sampling/randomwalks/sycl/frequency_hashmap.cpp",
+  "status": "migrated",
   "risk": "medium",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

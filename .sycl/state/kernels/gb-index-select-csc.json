@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "Index-gather with alignment padding — verifiable against CPU gather with alignment."
   },
-  "status": "pending",
+  "sycl_impl": "graphbolt/src/sycl/index_select_csc_impl.cpp",
+  "status": "migrated",
   "risk": "low",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

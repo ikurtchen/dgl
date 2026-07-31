@@ -5,17 +5,17 @@
     "cost": "USD (if reported) and/or tokens (uncached + cached) and/or GitHub AI credits / premium requests"
   },
   "session": {
-    "elapsed_wall_seconds": 496,
-    "active_wall_seconds": 426,
-    "observed_span_seconds": 0,
-    "observed_work_seconds": 0,
-    "observed_snapshots": 1,
+    "elapsed_wall_seconds": 4339,
+    "active_wall_seconds": 4269,
+    "observed_span_seconds": 1031,
+    "observed_work_seconds": 1031,
+    "observed_snapshots": 2,
     "started_at": "2026-07-31T03:46:03Z",
-    "ended_at": "2026-07-31T03:54:19Z"
+    "ended_at": "2026-07-31T04:58:22Z"
   },
   "totals": {
-    "wall_clock_seconds": 426,
-    "elapsed_wall_seconds": 213,
+    "wall_clock_seconds": 4269,
+    "elapsed_wall_seconds": 4056,
     "tokens_in": 0,
     "tokens_out": 0,
     "cache_read": 0,
@@ -39,8 +39,8 @@
       "cost_usd": 0.0
     },
     "inventory": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 546,
+      "elapsed_wall_seconds": 546,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -51,8 +51,8 @@
       "cost_usd": 0.0
     },
     "migrate": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 3297,
+      "elapsed_wall_seconds": 3297,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -123,5 +123,5 @@
       "cost_usd": 0.0
     }
   },
-  "updated_at": "2026-07-31T03:54:19Z"
+  "updated_at": "2026-07-31T04:58:22Z"
 }

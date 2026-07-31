@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "torch.fill_ and simple linear scan — trivially verifiable."
   },
-  "status": "pending",
+  "sycl_impl": "src/array/sycl/utils_kernels.cpp",
+  "status": "migrated",
   "risk": "low",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

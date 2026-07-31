@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "Iterate each CSR row, check col[i] >= col[i-1] — trivial verification."
   },
-  "status": "pending",
+  "sycl_impl": "src/array/sycl/csr_sort.cpp",
+  "status": "migrated",
   "risk": "low",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

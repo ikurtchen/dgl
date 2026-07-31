@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
   },
-  "status": "pending",
+  "sycl_impl": "src/array/sycl/rowwise_sampling_prob.cpp",
+  "status": "migrated",
   "risk": "high",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

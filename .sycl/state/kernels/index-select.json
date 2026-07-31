@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "PyTorch CPU index_select / index_add — trivially verifiable."
   },
-  "status": "pending",
+  "sycl_impl": "src/array/sycl/array_index_select.cpp",
+  "status": "migrated",
   "risk": "low",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }

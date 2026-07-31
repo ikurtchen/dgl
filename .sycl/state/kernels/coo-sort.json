@@ -19,7 +19,8 @@
     "kind": "cpu-oracle",
     "notes": "Pure integer arithmetic — encode = row*N+col, decode = div/mod, sorted check = monotonic scan."
   },
-  "status": "pending",
+  "sycl_impl": "src/array/sycl/coo_sort.cpp",
+  "status": "migrated",
   "risk": "low",
-  "updated_at": "2026-07-31T04:15:00Z"
+  "updated_at": "2026-07-31T06:00:00Z"
 }
