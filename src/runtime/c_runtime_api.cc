@@ -32,7 +32,8 @@ inline std::string DeviceName(int type) {
       return "cpu";
     case kDGLCUDA:
       return "cuda";
-    // add more device here once supported
+    case kDGLSYCL:
+      return "sycl";
     default:
       LOG(FATAL) << "unknown type =" << type;
       return "Unknown";
@@ -81,7 +82,7 @@ class DeviceAPIManager {
     if (f == nullptr) {
       CHECK(allow_missing)
           << "Device API " << name
-          << " is not enabled. Please install the cuda version of dgl.";
+          << " is not enabled. Please install the correct version of dgl.";
       return nullptr;
     }
     void* ptr = (*f)();

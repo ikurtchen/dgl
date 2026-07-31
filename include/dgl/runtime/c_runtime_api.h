@@ -56,7 +56,8 @@ typedef enum {
   kDGLCPU = 1,
   /** @brief CUDA GPU device */
   kDGLCUDA = 2,
-  // add more devices once supported
+  /** @brief SYCL GPU device */
+  kDGLSYCL = 3,
 } DGLDeviceType;
 
 /**

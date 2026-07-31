@@ -41,7 +41,24 @@
  * We treat pinned memory as normal host memory if we don't want
  * to enable CUDA UVA access for this operator
  */
-#ifdef DGL_USE_CUDA
+#if defined(DGL_USE_CUDA) && defined(DGL_USE_SYCL)
+#define ATEN_XPU_SWITCH_CUDA(val, XPU, op, ...)                          \
+  do {                                                                   \
+    if ((val) == kDGLCPU) {                                              \
+      constexpr auto XPU = kDGLCPU;                                      \
+      { __VA_ARGS__ }                                                    \
+    } else if ((val) == kDGLCUDA) {                                      \
+      constexpr auto XPU = kDGLCUDA;                                     \
+      { __VA_ARGS__ }                                                    \
+    } else if ((val) == kDGLSYCL) {                                      \
+      constexpr auto XPU = kDGLSYCL;                                     \
+      { __VA_ARGS__ }                                                    \
+    } else {                                                             \
+      LOG(FATAL) << "Operator " << (op) << " does not support "          \
+                 << dgl::runtime::DeviceTypeCode2Str(val) << " device."; \
+    }                                                                    \
+  } while (0)
+#elif defined(DGL_USE_CUDA)
 #define ATEN_XPU_SWITCH_CUDA(val, XPU, op, ...)                          \
   do {                                                                   \
     if ((val) == kDGLCPU) {                                              \
@@ -55,9 +72,23 @@
                  << dgl::runtime::DeviceTypeCode2Str(val) << " device."; \
     }                                                                    \
   } while (0)
-#else  // DGL_USE_CUDA
+#elif defined(DGL_USE_SYCL)
+#define ATEN_XPU_SWITCH_CUDA(val, XPU, op, ...)                          \
+  do {                                                                   \
+    if ((val) == kDGLCPU) {                                              \
+      constexpr auto XPU = kDGLCPU;                                      \
+      { __VA_ARGS__ }                                                    \
+    } else if ((val) == kDGLSYCL) {                                      \
+      constexpr auto XPU = kDGLSYCL;                                     \
+      { __VA_ARGS__ }                                                    \
+    } else {                                                             \
+      LOG(FATAL) << "Operator " << (op) << " does not support "          \
+                 << dgl::runtime::DeviceTypeCode2Str(val) << " device."; \
+    }                                                                    \
+  } while (0)
+#else
 #define ATEN_XPU_SWITCH_CUDA ATEN_XPU_SWITCH
-#endif  // DGL_USE_CUDA
+#endif
 
 /**
  * Dispatch according to integral type (either int32 or int64):
@@ -360,8 +391,8 @@
     });                                                                  \
   } while (0)
 
-// Macro to dispatch according to device context (allowing cuda)
-#ifdef DGL_USE_CUDA
+// Macro to dispatch according to device context (allowing cuda/sycl)
+#if defined(DGL_USE_CUDA) || defined(DGL_USE_SYCL)
 #define ATEN_CSR_SWITCH_CUDA(csr, XPU, IdType, op, ...)                \
   ATEN_XPU_SWITCH_CUDA((csr).indptr->ctx.device_type, XPU, op, {       \
     ATEN_ID_TYPE_SWITCH((csr).indptr->dtype, IdType, {{__VA_ARGS__}}); \
@@ -372,10 +403,10 @@
   ATEN_XPU_SWITCH_CUDA((coo).row->ctx.device_type, XPU, op, {       \
     ATEN_ID_TYPE_SWITCH((coo).row->dtype, IdType, {{__VA_ARGS__}}); \
   });
-#else  // DGL_USE_CUDA
+#else
 #define ATEN_CSR_SWITCH_CUDA ATEN_CSR_SWITCH
 #define ATEN_COO_SWITCH_CUDA ATEN_COO_SWITCH
-#endif  // DGL_USE_CUDA
+#endif
 
 ///////////////////////// Array checks //////////////////////////
 

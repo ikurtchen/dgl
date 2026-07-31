@@ -20,6 +20,7 @@ dgl_option(BUILD_TYPE "Type of the build: dev, dogfood or release" "dev")
 message(STATUS "Build for ${BUILD_TYPE}")
 
 dgl_option(USE_CUDA "Build with CUDA" OFF)
+dgl_option(USE_SYCL "Build with SYCL (Intel GPU)" OFF)
 dgl_option(TORCH_PYTHON_INTERPS "Python interpreter for building sub-components" python3)
 
 # Conda build related options.
@@ -226,6 +227,7 @@ endif(USE_OPENMP)
 
 # Configure cuda
 if(USE_CUDA)
+  message(STATUS "Build with CUDA support")
   file(GLOB_RECURSE DGL_CUDA_SRC
     src/array/cuda/*.cc
     src/array/cuda/*.cu
@@ -243,6 +245,22 @@ if(USE_CUDA)
   list(APPEND DGL_SRC ${DGL_CUDA_SRC})
   dgl_config_cuda(DGL_LINKER_LIBS)
   cuda_add_library(dgl SHARED ${DGL_SRC})
+elseif(USE_SYCL)
+  message(STATUS "Build with SYCL support")
+  include(cmake/modules/SYCL.cmake)
+  # Collect SYCL backend source files (mirroring CUDA structure)
+  file(GLOB_RECURSE DGL_SYCL_SRC
+    src/array/sycl/*.cpp
+    src/kernel/sycl/*.cpp
+    src/partition/sycl/*.cpp
+    src/runtime/sycl/*.cpp
+    src/geometry/sycl/*.cpp
+    src/graph/transform/sycl/*.cpp
+    src/graph/sampling/randomwalks/sycl/*.cpp
+  )
+  list(APPEND DGL_SRC ${DGL_SYCL_SRC})
+  dgl_config_sycl(DGL_LINKER_LIBS)
+  add_library(dgl SHARED ${DGL_SRC})
 else(USE_CUDA)
   add_library(dgl SHARED ${DGL_SRC})
 endif(USE_CUDA)

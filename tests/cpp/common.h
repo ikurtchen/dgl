@@ -8,6 +8,9 @@ static constexpr DGLContext CPU = DGLContext{kDGLCPU, 0};
 #ifdef DGL_USE_CUDA
 static constexpr DGLContext GPU = DGLContext{kDGLCUDA, 0};
 #endif
+#ifdef DGL_USE_SYCL
+static constexpr DGLContext SYCL = DGLContext{kDGLSYCL, 0};
+#endif
 
 template <typename T>
 inline T* Ptr(dgl::runtime::NDArray nd) {
