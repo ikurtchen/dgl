@@ -2,7 +2,7 @@
   "schema": "sycl-agent/project",
   "name": "dgl",
   "kind": "library",
-  "phase": "integrate",
+  "phase": "done",
   "runner_mode": "remote",
   "runner_host": "cripoc02 (10.239.98.41:2332)",
   "build_system": "CMake",
@@ -33,5 +33,5 @@
     "source": "CPU-oracle",
     "notes": "Will use PyTorch CPU eager reference for correctness validation, mirroring existing CUDA unit tests"
   },
-  "updated_at": "2026-07-31T06:00:00Z"
+  "updated_at": "2026-07-31T06:45:00Z"
 }

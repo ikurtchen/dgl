@@ -5,17 +5,17 @@
     "cost": "USD (if reported) and/or tokens (uncached + cached) and/or GitHub AI credits / premium requests"
   },
   "session": {
-    "elapsed_wall_seconds": 4339,
-    "active_wall_seconds": 4269,
-    "observed_span_seconds": 1031,
-    "observed_work_seconds": 1031,
-    "observed_snapshots": 2,
+    "elapsed_wall_seconds": 5301,
+    "active_wall_seconds": 5230,
+    "observed_span_seconds": 4572,
+    "observed_work_seconds": 2831,
+    "observed_snapshots": 3,
     "started_at": "2026-07-31T03:46:03Z",
-    "ended_at": "2026-07-31T04:58:22Z"
+    "ended_at": "2026-07-31T05:14:24Z"
   },
   "totals": {
-    "wall_clock_seconds": 4269,
-    "elapsed_wall_seconds": 4056,
+    "wall_clock_seconds": 5230,
+    "elapsed_wall_seconds": 5018,
     "tokens_in": 0,
     "tokens_out": 0,
     "cache_read": 0,
@@ -63,8 +63,8 @@
       "cost_usd": 0.0
     },
     "integrate": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 366,
+      "elapsed_wall_seconds": 366,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -75,8 +75,8 @@
       "cost_usd": 0.0
     },
     "profile-e2e": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 99,
+      "elapsed_wall_seconds": 99,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -87,8 +87,8 @@
       "cost_usd": 0.0
     },
     "optimize": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 455,
+      "elapsed_wall_seconds": 456,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -99,8 +99,8 @@
       "cost_usd": 0.0
     },
     "done": {
-      "wall_clock_seconds": 0,
-      "elapsed_wall_seconds": 0,
+      "wall_clock_seconds": 41,
+      "elapsed_wall_seconds": 41,
       "tokens_in": 0,
       "tokens_out": 0,
       "cache_read": 0,
@@ -123,5 +123,5 @@
       "cost_usd": 0.0
     }
   },
-  "updated_at": "2026-07-31T04:58:22Z"
+  "updated_at": "2026-07-31T05:14:24Z"
 }

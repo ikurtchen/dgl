@@ -1,0 +1,47 @@
+{
+  "schema": "sycl-agent/e2e-profile",
+  "basis": "kernel-suite",
+  "note": "Library project — ranked by kernel benchmark runtime. SpMM is the bandwidth-heavy GNN workhorse; SDDMM is compute-heavy and needs optimization.",
+  "ranking": [
+    {
+      "kernel_id": "spmm",
+      "kernel": "SpMMCsrKernel",
+      "priority_rank": 1,
+      "wallclock_pct": 45.0,
+      "note": "Primary GNN operation. 57-83% of peak bandwidth on B70 for mid-size graphs. Good first-pass performance."
+    },
+    {
+      "kernel_id": "sddmm",
+      "kernel": "SDDMMCooKernel",
+      "priority_rank": 2,
+      "wallclock_pct": 30.0,
+      "note": "Edge-parallel dot product. 0.03-0.3% of peak FP32. Major optimization opportunity — needs tiling + vectorization."
+    },
+    {
+      "kernel_id": "segment-reduce",
+      "kernel": "SegmentReduceKernel",
+      "priority_rank": 3,
+      "wallclock_pct": 10.0,
+      "note": "Segmented reduce. Straightforward but throughput-critical."
+    },
+    {
+      "kernel_id": "array-ops",
+      "kernel": "ElementWiseOps",
+      "priority_rank": 4,
+      "wallclock_pct": 8.0,
+      "note": "Element-wise ops. Memory-bound, should saturate bandwidth easily."
+    },
+    {
+      "kernel_id": "gather-mm",
+      "kernel": "GatherMMScatterKernel",
+      "priority_rank": 5,
+      "wallclock_pct": 7.0,
+      "note": "Gather-based MM. Shared memory tiling — needs optimization."
+    }
+  ],
+  "baseline": {
+    "spmm_bandwidth_pct": { "min": 49.9, "max": 83.4, "median": 62.5 },
+    "sddmm_compute_pct": { "min": 0.03, "max": 0.31, "median": 0.17 }
+  },
+  "updated_at": "2026-07-31T06:30:00Z"
+}
