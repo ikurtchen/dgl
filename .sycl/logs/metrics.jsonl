@@ -1,0 +1,9 @@
+{"ts":"2026-07-31T03:54:19Z","event":"phase","phase":"detect","seconds":213,"started":1785469846,"ended":1785470059}
+{"ts":"2026-07-31T03:54:19Z","event":"phase","phase":"detect","seconds":213,"note":"auto-closed on start"}
+{"ts":"2026-07-31T04:03:25Z","event":"phase","phase":"inventory","seconds":546,"started":1785470059,"ended":1785470605}
+{"ts":"2026-07-31T04:58:22Z","event":"phase","phase":"migrate","seconds":3297,"started":1785470605,"ended":1785473902}
+{"ts":"2026-07-31T05:04:28Z","event":"phase","phase":"integrate","seconds":366,"started":1785473902,"ended":1785474268}
+{"ts":"2026-07-31T05:06:07Z","event":"phase","phase":"profile-e2e","seconds":99,"started":1785474268,"ended":1785474367}
+{"ts":"2026-07-31T05:13:42Z","event":"phase","phase":"optimize","seconds":455,"started":1785474367,"ended":1785474822}
+{"ts":"2026-07-31T05:14:24Z","event":"phase","phase":"done","seconds":41,"started":1785474823,"ended":1785474864}
+{"ts":"2026-07-31T05:15:43Z","event":"phase","phase":"report","seconds":79,"started":1785474864,"ended":1785474943}

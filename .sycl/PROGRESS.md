@@ -5,8 +5,8 @@
 - **Toolchain**: Intel(R) oneAPI DPC++/C++ Compiler 2025.3.2 (2025.3.2.20260112)  ·  **GPU**: Intel Arc Pro B70 (BMG-G31, device 0xe223) (xe2)  ·  **oneAPI**: 2025.3.2
 - **Benchmark GPU freq pinned**: True
 - **Build system**: CMake → SYCL build: cmake-modules/SYCL-cmake-wired-into-root-CMakeLists.txt
-- **Phase**: integrate
-- **Updated**: 2026-07-31T05:02:15Z
+- **Phase**: done
+- **Updated**: 2026-07-31T05:15:49Z
 
 **Summary**: 35 kernels — 34 migrated, 0 optimized, 1 skipped, 0 needs-reference, 0 pending.
 
@@ -52,14 +52,19 @@
 
 ## Agent efficiency & cost
 
-- **Elapsed**: 1h12m19s (whole run)  ·  **Active**: 1h11m09s (bracketed)  ·  **Cost**: $0.0  ·  **Tokens**: 0 (in 0 / out 0 / cache r 0 / cache w 0)  ·  **Premium requests**: 0  ·  **AI credits**: 0.0
-- **Observed (gen-progress heartbeat)**: span 1h16m12s  ·  working ≈ 47m11s (idle-capped 30m00s)  ·  3 snapshots — independent of metrics.sh
+- **Elapsed**: 1h29m40s (whole run)  ·  **Active**: 1h28m29s (bracketed)  ·  **Cost**: $0.0  ·  **Tokens**: 0 (in 0 / out 0 / cache r 0 / cache w 0)  ·  **Premium requests**: 0  ·  **AI credits**: 0.0
+- **Observed (gen-progress heartbeat)**: span 1h29m46s  ·  working ≈ 1h00m45s (idle-capped 30m00s)  ·  5 snapshots — independent of metrics.sh
 
 | phase | elapsed | active | tokens | requests | credits | USD |
 |-------|--------:|-------:|-------:|---------:|--------:|----:|
 | detect | 3m33s | 7m06s | 0 | 0 | 0.0 | 0.0 |
 | inventory | 9m06s | 9m06s | 0 | 0 | 0.0 | 0.0 |
 | migrate | 54m57s | 54m57s | 0 | 0 | 0.0 | 0.0 |
+| integrate | 6m06s | 6m06s | 0 | 0 | 0.0 | 0.0 |
+| profile-e2e | 1m39s | 1m39s | 0 | 0 | 0.0 | 0.0 |
+| optimize | 7m36s | 7m35s | 0 | 0 | 0.0 | 0.0 |
+| done | 41s | 41s | 0 | 0 | 0.0 | 0.0 |
+| report | 1m19s | 1m19s | 0 | 0 | 0.0 | 0.0 |
 
 ## Progress history
 
@@ -69,4 +74,6 @@
 | 2026-07-31T03:46:03Z | detect | 0/0 | 0 | 0 | 0 |
 | 2026-07-31T04:03:14Z | inventory | 0/35 | 0 | 1 | 34 |
 | 2026-07-31T05:02:15Z | integrate | 34/35 | 0 | 1 | 0 |
+| 2026-07-31T05:14:24Z | done | 34/35 | 0 | 1 | 0 |
+| 2026-07-31T05:15:49Z | done | 34/35 | 0 | 1 | 0 |
 

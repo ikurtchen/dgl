@@ -1,0 +1,5 @@
+{"ts": "2026-07-31T03:46:03Z", "phase": "detect", "total": 0, "migrated": 0, "optimized": 0, "skipped": 0, "needs_reference": 0, "pending": 0}
+{"ts": "2026-07-31T04:03:14Z", "phase": "inventory", "total": 35, "migrated": 0, "optimized": 0, "skipped": 1, "needs_reference": 0, "pending": 34}
+{"ts": "2026-07-31T05:02:15Z", "phase": "integrate", "total": 35, "migrated": 34, "optimized": 0, "skipped": 1, "needs_reference": 0, "pending": 0}
+{"ts": "2026-07-31T05:14:24Z", "phase": "done", "total": 35, "migrated": 34, "optimized": 0, "skipped": 1, "needs_reference": 0, "pending": 0}
+{"ts": "2026-07-31T05:15:49Z", "phase": "done", "total": 35, "migrated": 34, "optimized": 0, "skipped": 1, "needs_reference": 0, "pending": 0}
