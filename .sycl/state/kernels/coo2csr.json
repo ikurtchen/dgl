@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "coo2csr",
+  "source": "src/array/cuda/coo2csr.cu",
+  "source_lang": "cuda",
+  "algorithm": "Binary search (upper-bound) to convert sorted COO row indices into CSR offsets by finding row boundaries.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["sorted_row (int64_t*)", "num_edges (int64_t)", "num_rows (int64_t)"],
+    "outputs": ["indptr (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "np.searchsorted — each row idx does a binary search over sorted COO rows."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "negative-sampling",
+  "source": "src/array/cuda/negative_sampling.cu",
+  "source_lang": "cuda",
+  "algorithm": "Global uniform negative edge sampling using curand RNG with existence check against existing edges.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["eid (int64_t*)", "num_edges (int64_t)", "num_samples (int64_t)", "num_nodes (int64_t)", "seed (uint64_t)"],
+    "outputs": ["neg_src (int64_t*)", "neg_dst (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

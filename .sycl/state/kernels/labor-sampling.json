@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "labor-sampling",
+  "source": "src/array/cuda/labor_sampling.cu",
+  "source_lang": "cuda",
+  "algorithm": "Layer-wise Adaptive Biased Random-walk (LABOR) importance sampling with shared-memory block reduction for neighbor importance scores.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": true
+  },
+  "io_spec": {
+    "inputs": ["indptr (int64_t*)", "indices (int64_t*)", "data (DType*)", "importance (float*)", "rows (int64_t*)", "num_rows (int64_t)", "fanout (int64_t)", "num_picks (int64_t)"],
+    "outputs": ["out_idx (int64_t*)", "out_data (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "high",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

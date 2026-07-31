@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "freq-hashmap",
+  "source": "src/graph/sampling/randomwalks/frequency_hashmap.cu",
+  "source_lang": "cuda",
+  "algorithm": "Edge frequency hashmap construction for random walk traces: table initialization, frequency counting with cub reduce, and compaction with cub scan.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["traces (int64_t*)", "num_traces (int64_t)", "walk_length (int64_t)", "hashmap_size (int64_t)"],
+    "outputs": ["edge_table (int64_t*)", "freq (int64_t*)", "pick_data (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

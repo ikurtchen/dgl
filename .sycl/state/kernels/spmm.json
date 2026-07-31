@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "spmm",
+  "source": "src/array/cuda/spmm.cuh",
+  "source_lang": "cuda",
+  "algorithm": "Sparse-dense matrix multiply (SpMM) in COO and CSR formats, with arg-reduce and transpose variants.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["row (int64_t*)", "col (int64_t*)", "val (DType*)", "rhs (DType*)", "lhs_row (int64_t)", "lhs_col (int64_t)", "rhs_col (int64_t)", "nnz (int64_t)", "reduce_dim (int64_t)"],
+    "outputs": ["out (DType*)", "arg_out (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

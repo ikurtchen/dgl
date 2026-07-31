@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "randomwalk",
+  "source": "src/graph/sampling/randomwalks/randomwalk_gpu.cu",
+  "source_lang": "cuda",
+  "algorithm": "Multi-step random walk and biased random walk over graph adjacency using curand RNG with support for termination probabilities.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["indptr (int64_t*)", "indices (int64_t*)", "seeds (int64_t*)", "num_seeds (int64_t)", "walk_length (int64_t)", "p (float)", "q (float)", "seed (uint64_t)"],
+    "outputs": ["traces (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "gb-neighbor-sampler",
+  "source": "graphbolt/src/cuda/neighbor_sampler.cu",
+  "source_lang": "cuda",
+  "algorithm": "GraphBolt neighbor sampling random number generation and seeding with atomic counter for concurrent sampler instances.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["seeds (int64_t*)", "num_seeds (int64_t)", "fanout (int64_t)", "num_picks (int64_t)"],
+    "outputs": ["randoms (float*)", "indices (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

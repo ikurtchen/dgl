@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "sddmm",
+  "source": "src/array/cuda/sddmm.cuh",
+  "source_lang": "cuda",
+  "algorithm": "Sampled dense-dense matrix multiply (SDDMM) in COO and CSR formats, computing dot-products only at non-zero sparse matrix positions.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": true,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["row (int64_t*)", "col (int64_t*)", "lhs (DType*)", "rhs (DType*)", "lhs_col (int64_t)", "rhs_col (int64_t)", "nnz (int64_t)", "reduce_dim (int64_t)"],
+    "outputs": ["out (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

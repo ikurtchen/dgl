@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "disjoint-union",
+  "source": "src/array/cuda/disjoint_union.cu",
+  "source_lang": "cuda",
+  "algorithm": "Merge multiple input tensors into a single output tensor by applying per-input prefix offsets to each element.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["src[N] (DType**) ", "offset[N] (int64_t*)", "length[N] (int64_t*)"],
+    "outputs": ["dst (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "Concatenate with offset — torch.cat equivalent, trivially verifiable."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "rowwise-sampling-prob",
+  "source": "src/array/cuda/rowwise_sampling_prob.cu",
+  "source_lang": "cuda",
+  "algorithm": "Probability-weighted row-wise sampling from CSR adjacency using BlockScan prefix sums in shared memory for discrete CDF-based selection.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": true
+  },
+  "io_spec": {
+    "inputs": ["indptr (int64_t*)", "indices (int64_t*)", "data (DType*)", "prob (float*)", "num_rows (int64_t)", "num_samples (int64_t)", "num_picks (int64_t)", "replace (bool)"],
+    "outputs": ["out_idx (int64_t*)", "out_data (DType*)", "out_rnd (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "high",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

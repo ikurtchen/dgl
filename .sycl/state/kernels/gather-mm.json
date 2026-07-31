@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "gather-mm",
+  "source": "src/array/cuda/gather_mm.cu",
+  "source_lang": "cuda",
+  "algorithm": "Tiled gather-and-multiply then scatter-add, loading data indices into shared memory for grouped matrix multiplication and atomic accumulation.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": true
+  },
+  "io_spec": {
+    "inputs": ["A (DType*)", "B (DType*)", "A_idx (int64_t*)", "B_idx (int64_t*)", "C_idx (int64_t*)", "M (int64_t)", "N (int64_t)", "K (int64_t)", "num_rows (int64_t)"],
+    "outputs": ["C (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "high",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

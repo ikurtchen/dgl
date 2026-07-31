@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "spmat-csr-ops",
+  "source": "src/array/cuda/spmat_op_impl_csr.cu",
+  "source_lang": "cuda",
+  "algorithm": "CSR sparse matrix utility kernels for row NNZ counting, segment copy/mask, duplicate detection, and sorted search.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["indptr (int64_t*)", "indices (int64_t*)", "data (DType*)", "num_rows (int64_t)", "mask (bool*)"],
+    "outputs": ["out (DType*)", "row_nnz (int64_t*)", "flags (bool*)", "pos (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

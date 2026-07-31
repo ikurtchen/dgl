@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "ge-spmm",
+  "source": "src/array/cuda/ge_spmm.cuh",
+  "source_lang": "cuda",
+  "algorithm": "Graph-engine SpMM with 2-element row unrolling for sparse-dense matrix multiplication over CSR data.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["u (int64_t*)", "v (int64_t*)", "e (DType*)", "rhs (DType*)", "num_rows (int64_t)", "num_cols (int64_t)", "rhs_cols (int64_t)"],
+    "outputs": ["out (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

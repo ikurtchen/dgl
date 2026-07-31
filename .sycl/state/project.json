@@ -1,0 +1,37 @@
+{
+  "schema": "sycl-agent/project",
+  "name": "dgl",
+  "kind": "library",
+  "phase": "inventory",
+  "runner_mode": "remote",
+  "runner_host": "cripoc02 (10.239.98.41:2332)",
+  "build_system": "CMake",
+  "sycl_build": "not-set-up",
+  "sources": ["cuda"],
+  "e2e_cases": [],
+  "sycl_tla": {
+    "enabled": false,
+    "include": "",
+    "notes": "Set enabled=true and resolve include (from config targets.sycl_tla) when a kernel targets sycl-tla."
+  },
+  "env": {
+    "icpx": "Intel(R) oneAPI DPC++/C++ Compiler 2025.3.2 (2025.3.2.20260112)",
+    "oneapi": "2025.3.2",
+    "gpu": "Intel Arc Pro B70 (BMG-G31, device 0xe223)",
+    "platform": "b70",
+    "arch": "xe2",
+    "freq_pinned": true,
+    "freq_min_mhz": 2800,
+    "freq_max_mhz": 2800,
+    "eus": 256,
+    "slices": 8,
+    "subslices_per_slice": 4,
+    "memory_mib": 32656,
+    "sub_group_sizes": [16, 32]
+  },
+  "reference": {
+    "source": "CPU-oracle",
+    "notes": "Will use PyTorch CPU eager reference for correctness validation, mirroring existing CUDA unit tests"
+  },
+  "updated_at": "2026-07-31T04:00:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "cuda-filter",
+  "source": "src/array/cuda/cuda_filter.cu",
+  "source_lang": "cuda",
+  "algorithm": "Hash-table-based set membership test and compact-filtering of tensor elements.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["data (DType*)", "set_data (DType*)", "set_size (int64_t)", "hash_key (int64_t*)", "hash_val (int64_t*)", "hash_size (int64_t)", "length (int64_t)"],
+    "outputs": ["out (DType*)", "out_len (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU isin + boolean mask compact — straightforward verification."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

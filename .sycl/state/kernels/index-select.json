@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "index-select",
+  "source": "src/array/cuda/array_index_select.cuh",
+  "source_lang": "cuda",
+  "algorithm": "Direct gather/scatter of tensor rows or elements by index arrays, supporting single and multi-index selection.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["data (DType*)", "index (int64_t*)", "num_index (int64_t)", "cols (int64_t)"],
+    "outputs": ["out (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU index_select / index_add — trivially verifiable."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

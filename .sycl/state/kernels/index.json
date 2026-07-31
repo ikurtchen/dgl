@@ -1,0 +1,356 @@
+{
+  "schema": "sycl-agent/kernel-index",
+  "kernels": [
+    {
+      "id": "array-ops",
+      "source": "src/array/cuda/array_op_impl.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/array-ops.json",
+      "notes": "Element-wise binary/unary ops, Fill, Range, Relabel, Cast. 8 kernels, all simple data-parallel."
+    },
+    {
+      "id": "index-select",
+      "source": "src/array/cuda/array_index_select.cuh + .cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/index-select.json",
+      "notes": "IndexSelectSingle/Multi, IndexScatterSingle/Multi. 4 kernels, direct gather/scatter."
+    },
+    {
+      "id": "array-scatter",
+      "source": "src/array/cuda/array_scatter.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/array-scatter.json",
+      "notes": "_ScatterKernel. 1 kernel, direct scatter."
+    },
+    {
+      "id": "cuda-filter",
+      "source": "src/array/cuda/cuda_filter.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/cuda-filter.json",
+      "notes": "_IsInKernel, _InsertKernel. 2 kernels, hash-table membership check + compact."
+    },
+    {
+      "id": "segment-reduce",
+      "source": "src/array/cuda/segment_reduce.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/segment-reduce.json",
+      "notes": "SegmentReduceKernel, ScatterAddKernel (atomics), UpdateGradMinMaxHetero (atomics), BackwardSegmentCmpKernel. 4 kernels."
+    },
+    {
+      "id": "spmm",
+      "source": "src/array/cuda/spmm.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/spmm.json",
+      "notes": "SpMMCooKernel (atomics), ArgSpMMCooKernel (atomics), SpMMCsrKernel, SpMMCmpCsrHeteroKernel, _TransposeKernel. 5 kernels. Core SpMM compute."
+    },
+    {
+      "id": "sddmm",
+      "source": "src/array/cuda/sddmm.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/sddmm.json",
+      "notes": "SDDMMCooKernel, SDDMMCooTreeReduceKernel (__shfl_down_sync), SDDMMCsrKernel. 3 kernels. Core SDDMM compute."
+    },
+    {
+      "id": "ge-spmm",
+      "source": "src/array/cuda/ge_spmm.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/ge-spmm.json",
+      "notes": "GESpMMKernel. 1 kernel. Graph-Engine SpMM with 2-element unrolling."
+    },
+    {
+      "id": "gather-mm",
+      "source": "src/array/cuda/gather_mm.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "high",
+      "detail": "kernels/gather-mm.json",
+      "notes": "GatherMMScatterKernel, GatherMMScatterKernel2. 2 kernels. Shared-memory tiled gather+scatter MM, syncwarp, atomics."
+    },
+    {
+      "id": "spmat-csr-ops",
+      "source": "src/array/cuda/spmat_op_impl_csr.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/spmat-csr-ops.json",
+      "notes": "_SegmentHasNoDuplicate, _CSRGetRowNNZKernel, _SegmentCopyKernel, _SegmentMaskKernel, _SortedSearchKernel, _SegmentMaskColKernel (shared mem + warp reduce). 6 kernels."
+    },
+    {
+      "id": "spmat-coo-ops",
+      "source": "src/array/cuda/spmat_op_impl_coo.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/spmat-coo-ops.json",
+      "notes": "_COOGetRowNNZKernel (shared mem + warp reduce + atomics), _COOGetAllRowNNZKernel (atomics). 2 kernels."
+    },
+    {
+      "id": "coo-sort",
+      "source": "src/array/cuda/coo_sort.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/coo-sort.json",
+      "notes": "_COOEncodeEdgesKernel, _COODecodeEdgesKernel, _COOIsSortedKernel. 3 kernels, simple encode/decode/check."
+    },
+    {
+      "id": "coo2csr",
+      "source": "src/array/cuda/coo2csr.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/coo2csr.json",
+      "notes": "_SortedSearchKernelUpperBound. 1 kernel, binary search for COO→CSR conversion."
+    },
+    {
+      "id": "csr-sort",
+      "source": "src/array/cuda/csr_sort.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/csr-sort.json",
+      "notes": "_SegmentIsSorted. 1 kernel, per-row sortedness check."
+    },
+    {
+      "id": "disjoint-union",
+      "source": "src/array/cuda/disjoint_union.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/disjoint-union.json",
+      "notes": "_DisjointUnionKernel. 1 kernel, merge arrays with prefix offsets."
+    },
+    {
+      "id": "rowwise-sampling",
+      "source": "src/array/cuda/rowwise_sampling.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/rowwise-sampling.json",
+      "notes": "_CSRRowWiseSampleDegree, _CSRRowWiseSampleDegreeReplace, _CSRRowWiseSampleUniform (atomics+syncthreads), _CSRRowWiseSampleUniformReplace. 4 kernels. Uniform row-wise sampling (curand)."
+    },
+    {
+      "id": "rowwise-sampling-prob",
+      "source": "src/array/cuda/rowwise_sampling_prob.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "high",
+      "detail": "kernels/rowwise-sampling-prob.json",
+      "notes": "_CSRRowWiseSampleDegree/Replace, _CSRAResValueKernel, _CSRRowWiseSampleKernel, _CSRRowWiseSampleReplaceKernel (shared mem + BlockScan + syncthreads), _GenerateFlagsKernel. 6 kernels. Weighted sampling with curand."
+    },
+    {
+      "id": "labor-sampling",
+      "source": "src/array/cuda/labor_sampling.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "high",
+      "detail": "kernels/labor-sampling.json",
+      "notes": "_CSRRowWiseOneHopExtractorKernel, _CSRRowWiseOneHopExtractorAlignedKernel, _CSRRowWiseLayerSampleDegreeKernel (shared mem + block reduce + syncthreads). 3 kernels. LABOR importance sampling."
+    },
+    {
+      "id": "negative-sampling",
+      "source": "src/array/cuda/negative_sampling.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/negative-sampling.json",
+      "notes": "_GlobalUniformNegativeSamplingKernel. 1 kernel. Uniform negative edge sampling with existence check (curand)."
+    },
+    {
+      "id": "hashtable-ops",
+      "source": "src/runtime/cuda/cuda_hashtable.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/hashtable-ops.json",
+      "notes": "generate_hashmap_duplicates (atomics), generate_hashmap_unique, count_hashmap (shared mem + cub Reduce), compact_hashmap (shared mem + cub Scan). 4 kernels. Hash table build/compact."
+    },
+    {
+      "id": "fps-kernel",
+      "source": "src/geometry/cuda/geometry_op_impl.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/fps-kernel.json",
+      "notes": "fps_kernel. 1 kernel. Farthest point sampling with shared mem reduction."
+    },
+    {
+      "id": "edge-coarsening",
+      "source": "src/geometry/cuda/edge_coarsening_impl.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/edge-coarsening.json",
+      "notes": "init_done_kernel, generate_uniform_kernel (curand), colorize_kernel, weighted_propose_kernel, weighted_respond_kernel. 5 kernels. Edge coarsening pipeline."
+    },
+    {
+      "id": "partition-ops",
+      "source": "src/partition/cuda/partition_op.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/partition-ops.json",
+      "notes": "_MapProcByRemainder, _MapProcByMaskRemainder, _MapLocalIndexByRemainder, _MapGlobalIndexByRemainder, _MapProcByRange, _MapLocalIndexByRange, _MapGlobalIndexByRange. 7 kernels. Partition ID mapping."
+    },
+    {
+      "id": "knn",
+      "source": "src/graph/transform/cuda/knn.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "high",
+      "detail": "kernels/knn.json",
+      "notes": "BruteforceKnnKernel, BruteforceKnnShareKernel (shared mem + syncthreads), GetNumBlockPerSegment, GetBlockInfo, SetupRngKernel, RandomInitNeighbors (curand), FindCandidates (curand), UpdateNeighbors. 8 kernels. KNN search + NN-Descent."
+    },
+    {
+      "id": "map-edges",
+      "source": "src/graph/transform/cuda/cuda_map_edges.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/map-edges.json",
+      "notes": "map_edge_ids. 1 kernel. Map edge endpoints via hash table."
+    },
+    {
+      "id": "randomwalk",
+      "source": "src/graph/sampling/randomwalks/randomwalk_gpu.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/randomwalk.json",
+      "notes": "_RandomWalkKernel, _RandomWalkBiasedKernel. 2 kernels. Multi-step random walks with curand."
+    },
+    {
+      "id": "freq-hashmap",
+      "source": "src/graph/sampling/randomwalks/frequency_hashmap.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/freq-hashmap.json",
+      "notes": "_init_edge_table, _count_frequency (shared mem + atomics + cub Reduce), _compact_frequency (shared mem + cub Scan), _get_pick_num, _pick_data. 5 kernels. Edge frequency hashmap build/compact."
+    },
+    {
+      "id": "gb-index-select",
+      "source": "graphbolt/src/cuda/index_select_impl.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/gb-index-select.json",
+      "notes": "IndexSelectSingleKernel, IndexSelectMultiKernel, IndexSelectMultiKernelAligned. 3 kernels. GraphBolt index-select."
+    },
+    {
+      "id": "gb-index-select-csc",
+      "source": "graphbolt/src/cuda/index_select_csc_impl.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/gb-index-select-csc.json",
+      "notes": "_CopyIndicesAlignedKernel. 1 kernel. CSC index copy with alignment."
+    },
+    {
+      "id": "gb-neighbor-sampler",
+      "source": "graphbolt/src/cuda/neighbor_sampler.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/gb-neighbor-sampler.json",
+      "notes": "_ComputeRandomsNS (atomics), _ComputeRandoms. 2 kernels. GraphBolt neighbor sampling kernels."
+    },
+    {
+      "id": "gb-gpu-graph-cache",
+      "source": "graphbolt/src/cuda/extension/gpu_graph_cache.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/gb-gpu-graph-cache.json",
+      "notes": "_Insert, _QueryAndIncrement (atomics). 2 kernels. GPU graph cache insert/query."
+    },
+    {
+      "id": "gb-unique-compact-map",
+      "source": "graphbolt/src/cuda/extension/unique_and_compact_map.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "medium",
+      "detail": "kernels/gb-unique-compact-map.json",
+      "notes": "_InsertAndSetMinBatched (atomics), _MapIdsBatched. 2 kernels. Batched unique-and-compact mapping."
+    },
+    {
+      "id": "uvm-index-select",
+      "source": "src/array/cuda/uvm/array_index_select_uvm.cuh",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/uvm-index-select.json",
+      "notes": "IndexSelectMultiKernelAligned. 1 kernel. UVM-aware index select with cache-line alignment."
+    },
+    {
+      "id": "utils-kernels",
+      "source": "src/array/cuda/utils.h",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "pending",
+      "risk": "low",
+      "detail": "kernels/utils-kernels.json",
+      "notes": "_FillKernel, _LinearSearchKernel (2 overloads). 3 simple utility kernels used by other modules."
+    },
+    {
+      "id": "thirdparty-hugectr",
+      "source": "third_party/HugeCTR/gpu_cache/src/nv_gpu_cache.cu",
+      "source_lang": "cuda",
+      "target_style": "plain-sycl",
+      "status": "skipped",
+      "risk": "high",
+      "detail": "kernels/thirdparty-hugectr.json",
+      "notes": "SKIPPED: Third-party NVIDIA HugeCTR GPU embedding cache. Not part of DGL source; is a vendored upstream dependency. Uses cooperative groups extensively — migrating 13 complex kernels of a third-party library with no clear correctness oracle is unreasonable. Excluded from migration scope."
+    }
+  ],
+  "updated_at": "2026-07-31T04:15:00Z"
+}

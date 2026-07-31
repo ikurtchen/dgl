@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "hashtable-ops",
+  "source": "src/runtime/cuda/cuda_hashtable.cu",
+  "source_lang": "cuda",
+  "algorithm": "GPU hash table construction with duplicate resolution, uniqueness filtering, histogram counting via cub reduce, and compaction via cub scan.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["keys (int64_t*)", "num_keys (int64_t)", "table_size (int64_t)"],
+    "outputs": ["table (int64_t*)", "values (int64_t*)", "counts (int64_t*)", "compact_keys (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

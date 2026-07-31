@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "edge-coarsening",
+  "source": "src/geometry/cuda/edge_coarsening_impl.cu",
+  "source_lang": "cuda",
+  "algorithm": "Edge coarsening pipeline for graph simplification: initialization, random matching, greedy coloring, and weighted propose-respond voting.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["row (int64_t*)", "col (int64_t*)", "weight (float*)", "num_nodes (int64_t)", "num_edges (int64_t)", "num_colors (int64_t)", "seed (uint64_t)"],
+    "outputs": ["match (int64_t*)", "color (int*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

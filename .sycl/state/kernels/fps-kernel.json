@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "fps-kernel",
+  "source": "src/geometry/cuda/geometry_op_impl.cu",
+  "source_lang": "cuda",
+  "algorithm": "Farthest point sampling iteratively selecting the point furthest from already-selected points using shared-memory distance reduction.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["points (float*)", "num_points (int64_t)", "num_samples (int64_t)", "start_idx (int64_t)"],
+    "outputs": ["out_idx (int64_t*)", "out_dist (float*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "gb-index-select",
+  "source": "graphbolt/src/cuda/index_select_impl.cu",
+  "source_lang": "cuda",
+  "algorithm": "GraphBolt gather of tensor rows/elements by index arrays with single, multi-index, and aligned multi-index variants.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["data (DType*)", "index (int64_t*)", "num_rows (int64_t)", "cols (int64_t)"],
+    "outputs": ["out (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "Same as DGL index-select CPU oracle — trivially verifiable against torch.index_select."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

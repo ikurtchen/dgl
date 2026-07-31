@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "segment-reduce",
+  "source": "src/array/cuda/segment_reduce.cuh",
+  "source_lang": "cuda",
+  "algorithm": "Segment-wise reduction, scatter-add aggregation, and min/max gradient updates over CSR-indexed tensor segments.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["data (DType*)", "offsets (int64_t*)", "indices (int64_t*)", "seg_len (int64_t)", "reduce_dim (int64_t)", "aux (DType*)"],
+    "outputs": ["out (DType*)", "grad (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

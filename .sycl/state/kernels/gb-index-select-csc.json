@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "gb-index-select-csc",
+  "source": "graphbolt/src/cuda/index_select_csc_impl.cu",
+  "source_lang": "cuda",
+  "algorithm": "Cache-line-aligned copy of CSC (compressed sparse column) column indices by index array with alignment padding.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["data (DType*)", "index (int64_t*)", "num_elements (int64_t)", "alignment (int64_t)"],
+    "outputs": ["out (DType*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "Index-gather with alignment padding — verifiable against CPU gather with alignment."
+  },
+  "status": "pending",
+  "risk": "low",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

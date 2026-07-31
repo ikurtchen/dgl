@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "spmat-coo-ops",
+  "source": "src/array/cuda/spmat_op_impl_coo.cu",
+  "source_lang": "cuda",
+  "algorithm": "COO sparse matrix utility kernels for per-row and all-row NNZ counting using warp-level reduction and atomics.",
+  "cuda_constructs": {
+    "shared_mem": true,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["row (int64_t*)", "num_rows (int64_t)", "num_cols (int64_t)", "nnz (int64_t)"],
+    "outputs": ["get_row_nnz (int64_t*)", "get_all_row_nnz (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

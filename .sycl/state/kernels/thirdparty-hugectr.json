@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "thirdparty-hugectr",
+  "source": "third_party/HugeCTR/gpu_cache/src/nv_gpu_cache.cu",
+  "source_lang": "cuda",
+  "algorithm": "SKIPPED: Third-party NVIDIA HugeCTR GPU embedding cache — not part of DGL source; a vendored upstream dependency with extensive cooperative groups usage. Excluded from migration scope.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": false,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": [],
+    "outputs": []
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "Skipped — third-party dependency with no migration oracle."
+  },
+  "status": "skipped",
+  "risk": "high",
+  "updated_at": "2026-07-31T04:15:00Z"
+}

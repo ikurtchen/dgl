@@ -1,0 +1,25 @@
+{
+  "schema": "sycl-agent/kernel",
+  "id": "gb-unique-compact-map",
+  "source": "graphbolt/src/cuda/extension/unique_and_compact_map.cu",
+  "source_lang": "cuda",
+  "algorithm": "Batched unique-and-compact mapping: atomic min-insert for deduplication and batched ID remapping to contiguous indices.",
+  "cuda_constructs": {
+    "shared_mem": false,
+    "atomics": true,
+    "warp_shuffle": false,
+    "cooperative_groups": false,
+    "syncthreads": false
+  },
+  "io_spec": {
+    "inputs": ["ids (int64_t*)", "num_ids (int64_t)", "table_size (int64_t)", "batch_size (int64_t)"],
+    "outputs": ["table (int64_t*)", "compact_ids (int64_t*)", "unique_ids (int64_t*)"]
+  },
+  "reference": {
+    "kind": "cpu-oracle",
+    "notes": "PyTorch CPU eager reference provides correctness oracle for these graph operations"
+  },
+  "status": "pending",
+  "risk": "medium",
+  "updated_at": "2026-07-31T04:15:00Z"
+}
