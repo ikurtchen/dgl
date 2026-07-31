@@ -6,7 +6,7 @@
 - **Benchmark GPU freq pinned**: True
 - **Build system**: CMake → SYCL build: cmake-modules/SYCL-cmake-wired-into-root-CMakeLists.txt
 - **Phase**: done
-- **Updated**: 2026-07-31T06:40:20Z
+- **Updated**: 2026-07-31T06:41:40Z
 
 **Summary**: 35 kernels — 34 migrated, 0 optimized, 1 skipped, 0 needs-reference, 0 pending.
 
@@ -53,7 +53,7 @@
 ## Agent efficiency & cost
 
 - **Elapsed**: 1h29m40s (whole run)  ·  **Active**: 1h28m29s (bracketed)  ·  **Cost**: $0.0  ·  **Tokens**: 0 (in 0 / out 0 / cache r 0 / cache w 0)  ·  **Premium requests**: 0  ·  **AI credits**: 0.0
-- **Observed (gen-progress heartbeat)**: span 2h54m17s  ·  working ≈ 1h30m45s (idle-capped 30m00s)  ·  6 snapshots — independent of metrics.sh
+- **Observed (gen-progress heartbeat)**: span 2h55m37s  ·  working ≈ 1h32m05s (idle-capped 30m00s)  ·  7 snapshots — independent of metrics.sh
 
 | phase | elapsed | active | tokens | requests | credits | USD |
 |-------|--------:|-------:|-------:|---------:|--------:|----:|
@@ -77,4 +77,5 @@
 | 2026-07-31T05:14:24Z | done | 34/35 | 0 | 1 | 0 |
 | 2026-07-31T05:15:49Z | done | 34/35 | 0 | 1 | 0 |
 | 2026-07-31T06:40:20Z | done | 34/35 | 0 | 1 | 0 |
+| 2026-07-31T06:41:40Z | done | 34/35 | 0 | 1 | 0 |
 
