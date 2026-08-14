@@ -16,11 +16,11 @@
   "totals": {
     "wall_clock_seconds": 5309,
     "elapsed_wall_seconds": 10266,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "cache_read": 0,
+    "tokens_in": 13165113,
+    "tokens_out": 484010,
+    "cache_read": 24758272,
     "cache_write": 0,
-    "tokens_total": 0,
+    "tokens_total": 38407395,
     "requests": 0,
     "credits": 0.0,
     "cost_usd": 0.0
@@ -29,11 +29,11 @@
     "detect": {
       "wall_clock_seconds": 426,
       "elapsed_wall_seconds": 213,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 237687,
+      "tokens_out": 15829,
+      "cache_read": 775424,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 1028940,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -41,11 +41,11 @@
     "inventory": {
       "wall_clock_seconds": 546,
       "elapsed_wall_seconds": 546,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 665546,
+      "tokens_out": 34492,
+      "cache_read": 1277440,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 1977478,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -53,11 +53,11 @@
     "migrate": {
       "wall_clock_seconds": 3297,
       "elapsed_wall_seconds": 3297,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 7534303,
+      "tokens_out": 281075,
+      "cache_read": 11967744,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 19783122,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -65,11 +65,11 @@
     "integrate": {
       "wall_clock_seconds": 366,
       "elapsed_wall_seconds": 366,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 577565,
+      "tokens_out": 18006,
+      "cache_read": 1276160,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 1871731,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -77,11 +77,11 @@
     "profile-e2e": {
       "wall_clock_seconds": 99,
       "elapsed_wall_seconds": 99,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 14923,
+      "tokens_out": 3825,
+      "cache_read": 930560,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 949308,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -89,11 +89,11 @@
     "optimize": {
       "wall_clock_seconds": 455,
       "elapsed_wall_seconds": 456,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 298719,
+      "tokens_out": 25619,
+      "cache_read": 751616,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 1075954,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -101,11 +101,11 @@
     "done": {
       "wall_clock_seconds": 41,
       "elapsed_wall_seconds": 41,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 3818803,
+      "tokens_out": 100921,
+      "cache_read": 6930176,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 10849900,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
@@ -113,15 +113,15 @@
     "report": {
       "wall_clock_seconds": 79,
       "elapsed_wall_seconds": 5248,
-      "tokens_in": 0,
-      "tokens_out": 0,
-      "cache_read": 0,
+      "tokens_in": 17567,
+      "tokens_out": 4243,
+      "cache_read": 849152,
       "cache_write": 0,
-      "tokens_total": 0,
+      "tokens_total": 870962,
       "requests": 0,
       "credits": 0.0,
       "cost_usd": 0.0
     }
   },
-  "updated_at": "2026-07-31T06:41:52Z"
+  "updated_at": "2026-08-13T09:57:16Z"
 }
